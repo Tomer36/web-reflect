@@ -30,7 +30,7 @@ export function legalPage(kind: Kind) {
     const t = await getDict(locale);
     const doc = t.legal[kind];
     const crumbs = [{ name: doc.title, path: PATHS[kind] }];
-    const text = (value: string) => fill(value, { email: siteConfig.email });
+    const text = (value: string) => fill(value, { email: siteConfig.email, phone: siteConfig.phoneDisplay });
 
     return (
       <>
