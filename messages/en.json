@@ -502,12 +502,12 @@
   "legal": {
     "accessibility": {
       "title": "Accessibility Statement",
-      "intro": "Web Reflect wants everyone to be able to use this website, including people with disabilities. Last updated: October 5, 2026.",
+      "intro": "Web Reflect wants everyone to be able to use this website, including people with disabilities. Last updated: December 24, 2026.",
       "sections": [
         {
           "heading": "What we did",
           "paragraphs": [
-            "The site is built to follow the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA: text contrast, visible keyboard focus, a correct heading order, text alternatives for images and full keyboard operation.",
+            "The site is built to follow Israeli Standard 5568 and the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA: text contrast, visible keyboard focus, a correct heading order, text alternatives for images and full keyboard operation.",
             "An accessibility menu is available on every page. It lets you enlarge the text, switch to high contrast, underline links and stop animations. Your choices are saved in your browser only."
           ]
         },
@@ -520,7 +520,8 @@
         {
           "heading": "Found a problem?",
           "paragraphs": [
-            "If something on the site is hard to use, write to {email} and tell us which page and what happened. We will look into it and reply."
+            "Web Reflect's accessibility coordinator can be reached at {phone} or {email}. We look into every request and get back to you as soon as possible.",
+            "To help us, please include: a description of the problem, what you were trying to do, the page address, your browser and its version, your operating system, and any assistive technology you use."
           ]
         }
       ]
