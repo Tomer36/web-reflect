@@ -38,6 +38,7 @@ It needs these repository secrets (Settings → Secrets and variables → Action
 | --- | --- |
 | Phone, WhatsApp, email, address, opening hours, social profiles, analytics ID | `src/lib/site-config.ts` |
 | List of services, projects and clients (order, icon, status) | `src/lib/site-config.ts` |
+| ReflectFlow plans, prices and trial length (`/join`) | `src/lib/site-config.ts` (`reflectflow`; keep in step with the ReflectFlow price sheet) |
 | All text | `messages/he.json`, `messages/ar.json`, `messages/en.json` |
 | Design tokens and all styles | `src/app/globals.css` |
 | `<html>`, fonts, header, footer, mobile bar, accessibility menu | `src/app/[locale]/layout.tsx` |
@@ -47,7 +48,7 @@ It needs these repository secrets (Settings → Secrets and variables → Action
 | Original images (never shipped) | `content/` |
 | `.htaccess`, fonts | `public/` |
 
-Pages (each in three languages): home, `/services` + one page per service, `/portfolio` + one page per project, `/about`, `/contact`, `/accessibility`, `/privacy-policy`, `/terms-of-use`.
+Pages (each in three languages): home, `/services` + one page per service, `/portfolio` + one page per project, `/join` (ReflectFlow: plans, the free trial and a trial request that opens in the visitor's own WhatsApp; nothing is sent to or kept by the site), `/about`, `/contact`, `/accessibility`, `/privacy-policy`, `/terms-of-use`.
 
 The home page only previews; each preview links to the full page, and no sentence is used on two pages. Every service page shares one template (`services/[slug]/page.tsx`), as does every project page (`portfolio/[slug]/page.tsx`) and every legal page (`components/LegalPage.tsx`).
 
