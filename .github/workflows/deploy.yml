@@ -25,7 +25,7 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     env:
       FTP_SERVER: ${{ secrets.FTP_SERVER }}
     steps:
@@ -60,7 +60,36 @@ jobs:
           server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
 
       - name: Upload to hosting (retry)
+        id: retry
         if: steps.upload.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./out/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+
+      # A run that dropped after deleting a folder leaves the server's sync
+      # state listing it, and every later run then stops on "550 No such file
+      # or directory" while removing it again. If the retry also failed, the
+      # state file is removed and the whole site is uploaded once more; that
+      # run writes a fresh state. Old files left behind are unused.
+      - name: Reset the upload state
+        if: steps.retry.outcome == 'failure'
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR || './' }}
+        run: |
+          dir="${FTP_SERVER_DIR%/}"
+          curl --silent --show-error --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/" \
+            --quote "DELE $dir/.ftp-deploy-sync-state.json" --output /dev/null \
+            || echo "::warning::the upload state could not be removed; uploading anyway"
+
+      - name: Upload to hosting (full)
+        if: steps.retry.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
