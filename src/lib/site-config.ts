@@ -65,3 +65,21 @@ export const clients = [
 
 export type ServiceSlug = (typeof services)[number]["slug"];
 export type ProjectSlug = (typeof projects)[number]["slug"];
+
+// ReflectFlow, the booking and customer system Web Reflect runs (/join).
+// Monthly list prices in shekels; a year costs ten months. Staff = active
+// staff logins and calendars; messages = customer messages a month sent from
+// the platform's number (a business's own WhatsApp number is not counted).
+// Keep in step with the ReflectFlow price sheet (features/platform/plans.js).
+export const reflectflow = {
+  trialDays: 14,
+  plans: [
+    { key: "solo", price: 129, staff: 2, whatsapp: 1000, sms: 50 },
+    { key: "team", price: 199, staff: 5, whatsapp: 2500, sms: 150 },
+    { key: "pro", price: 299, staff: 10, whatsapp: 5000, sms: 300 },
+    { key: "menu", price: 89, staff: 2, whatsapp: 0, sms: 0 },
+  ],
+  businessTypes: ["barber", "beauty", "clinic", "food", "other"],
+} as const;
+
+export type ReflectflowPlan = (typeof reflectflow.plans)[number]["key"];

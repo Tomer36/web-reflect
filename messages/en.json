@@ -43,7 +43,11 @@
       "description": "The terms that apply to using the Web Reflect website."
     },
     "itemTitle": "{name} | Web Reflect",
-    "ogAlt": "Web Reflect logo"
+    "ogAlt": "Web Reflect logo",
+    "join": {
+      "title": "ReflectFlow – booking and client system for small businesses | Web Reflect",
+      "description": "Appointment calendar, booking page, WhatsApp reminders and client cards for small businesses. 14 days free."
+    }
   },
   "nav": {
     "home": "Home",
@@ -67,7 +71,8 @@
       "he": "Hebrew",
       "ar": "Arabic",
       "en": "English"
-    }
+    },
+    "join": "ReflectFlow"
   },
   "common": {
     "whatsapp": "WhatsApp",
@@ -88,7 +93,8 @@
   "wa": {
     "general": "Hi, I would like to talk about a project.",
     "service": "Hi, I am interested in {name}.",
-    "project": "Hi, I saw the project \"{name}\" and need something similar."
+    "project": "Hi, I saw the project \"{name}\" and need something similar.",
+    "join": "Hi, I'd like to start a ReflectFlow trial.\nBusiness: {business}\nType: {type}\nName: {name}\nCity: {city}\nPlan: {plan}"
   },
   "home": {
     "hero": {
@@ -472,6 +478,70 @@
         "What you want to build or improve",
         "When you would like it to be ready"
       ]
+    }
+  },
+  "join": {
+    "title": "ReflectFlow: appointments, clients and reminders in one place",
+    "lead": "A booking and client system we built for small businesses in Israel. {days} days free, no credit card.",
+    "featuresTitle": "What you get",
+    "features": [
+      "A booking page with your own link and QR code",
+      "WhatsApp reminders and confirmations, even from your business number",
+      "A calendar for each staff member, with permissions",
+      "Client cards with appointment history",
+      "A waitlist that offers freed-up slots",
+      "A booking page in Hebrew, Arabic and English",
+      "Import your existing client list from a file",
+      "A digital menu for cafés and restaurants"
+    ],
+    "plansTitle": "Plans",
+    "perMonth": "a month",
+    "yearly": "or ₪{price} a year",
+    "staff": "Up to {n} staff",
+    "whatsapp": "{n} WhatsApp messages a month",
+    "sms": "{n} SMS messages a month",
+    "ownNumber": "Messages sent from your business number are not counted.",
+    "plans": {
+      "solo": {
+        "name": "Solo",
+        "fit": "For the self-employed"
+      },
+      "team": {
+        "name": "Team",
+        "fit": "For a business with a few staff"
+      },
+      "pro": {
+        "name": "Pro",
+        "fit": "For a large business"
+      },
+      "menu": {
+        "name": "Menu",
+        "fit": "For cafés and restaurants: a digital menu, no messages"
+      }
+    },
+    "trialTitle": "{days} days free",
+    "trial": [
+      "We set up your business for you",
+      "No credit card",
+      "When the trial ends, you pay only if you continue"
+    ],
+    "formTitle": "Start a free trial",
+    "form": {
+      "business": "Business name",
+      "type": "Business type",
+      "name": "Your name",
+      "city": "City",
+      "plan": "Plan",
+      "noPlan": "Not sure yet",
+      "submit": "Send on WhatsApp",
+      "note": "Your details go from your WhatsApp to us. This site does not store them."
+    },
+    "types": {
+      "barber": "Barbershop",
+      "beauty": "Beauty",
+      "clinic": "Clinic",
+      "food": "Café or restaurant",
+      "other": "Other"
     }
   },
   "footer": {
