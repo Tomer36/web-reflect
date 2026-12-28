@@ -3261,6 +3261,76 @@ html.a11y-stop-animations *::after {
     outline-color: #fff;
   }
 
+  .sh-cta-text {
+    flex: 1 1 420px;
+    max-width: 46rem;
+  }
+
+  .sh-cta-text h2 {
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+    text-wrap: balance;
+  }
+
+  .sh-cta-text p {
+    max-width: 36rem;
+    margin-block-start: 16px;
+    font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
+    line-height: 1.45;
+  }
+
+  /* ---------- Inner pages (services, portfolio, about, contact) ---------- */
+
+  .sh-head {
+    padding-block: clamp(8px, 1.5vw, 24px) clamp(40px, 5vw, 72px);
+    text-align: center;
+  }
+
+  .sh-head .breadcrumb ol {
+    justify-content: center;
+  }
+
+  .sh-head h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    text-wrap: balance;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .sh-head .sh-wrap > p {
+    max-width: 42rem;
+    margin-block-start: 20px;
+    margin-inline: auto;
+    color: var(--sh-muted);
+    font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+
+  .sh-head .sh-actions {
+    margin-block-start: 28px;
+  }
+
+  :root[lang="ar"] .sh-head h1 {
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  /* A card with text only: no screen under it. */
+  .sh-card.is-text {
+    justify-content: flex-start;
+    padding-block: clamp(40px, 4vw, 56px);
+  }
+
+  .sh-card.is-text .sh-card-head h2 {
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    line-height: 1.15;
+  }
+
+  .sh-card.is-text .sh-card-head p {
+    font-size: 1.125rem;
+    text-wrap: pretty;
+  }
+
   /* The closing band sits right on the footer. */
   main:has(> .sh) + .site-footer {
     margin-block-start: 0;
