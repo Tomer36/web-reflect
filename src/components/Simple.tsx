@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { href, type Locale, type Messages } from "@/lib/i18n";
 import { siteConfig, whatsappLink } from "@/lib/site-config";
+import { Icon } from "./Icon";
 import type { Crumb } from "./PageHead";
 
 const external = { target: "_blank", rel: "noopener" } as const;
@@ -12,6 +13,7 @@ export function SimpleHead({
   title,
   lead,
   crumbs,
+  badge,
   waMessage,
 }: {
   locale: Locale;
@@ -20,6 +22,7 @@ export function SimpleHead({
   lead?: string;
   /** Home is added automatically; the last crumb is the current page. */
   crumbs: Crumb[];
+  badge?: React.ReactNode;
   /** Pass a message to show the contact button (desktop; phones use the sticky bar). */
   waMessage?: string;
 }) {
@@ -42,6 +45,7 @@ export function SimpleHead({
             )}
           </ol>
         </nav>
+        {badge && <div className="sh-head-badge">{badge}</div>}
         <h1>{title}</h1>
         {lead && <p>{lead}</p>}
         {waMessage && (
@@ -88,5 +92,30 @@ export function SimpleCta({
         </div>
       </div>
     </section>
+  );
+}
+
+/** A short list on one line, items between middle dots (a project's tools, capabilities). */
+export function InlineList({ items }: { items: string[] }) {
+  return (
+    <ul className="sh-inline">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
+/** A list with a check before each item (what a service includes, a project's features). */
+export function CheckList({ items }: { items: string[] }) {
+  return (
+    <ul className="check-list">
+      {items.map((item) => (
+        <li key={item}>
+          <Icon name="check" size={18} />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

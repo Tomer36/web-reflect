@@ -3,8 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Gallery } from "@/components/Gallery";
-import { Icon } from "@/components/Icon";
-import { Cta, JsonLd, PageHead, StatusChip } from "@/components/PageHead";
+import { JsonLd, StatusChip } from "@/components/PageHead";
+import { CheckList, InlineList, SimpleCta, SimpleHead } from "@/components/Simple";
 import images from "@/generated/images.json";
 import { fill, getDict, href, locales, toLocale } from "@/lib/i18n";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
@@ -51,9 +51,9 @@ export default async function ProjectPage(props: Props) {
   const others = projects.filter((item) => item.slug !== project.slug);
 
   return (
-    <>
+    <div className="sh">
       <JsonLd data={breadcrumbSchema(locale, [{ name: t.nav.home, path: "/" }, ...crumbs])} />
-      <PageHead
+      <SimpleHead
         locale={locale}
         t={t}
         title={p.title}
@@ -63,67 +63,48 @@ export default async function ProjectPage(props: Props) {
         waMessage={waMessage}
       />
 
-      <section className="section">
-        <div className="wrap stack">
-          <div className="split split-wide">
-            <div className="card">
-              <h2>{t.portfolio.factsTitle}</h2>
-              <dl className="facts">
-                <div>
-                  <dt>{t.portfolio.typeLabel}</dt>
-                  <dd>{p.tag}</dd>
-                </div>
-                <div>
-                  <dt>{t.portfolio.statusLabel}</dt>
-                  <dd>{project.status === "live" ? t.common.live : t.common.inProgress}</dd>
-                </div>
-                <div>
-                  <dt>{t.portfolio.serviceLabel}</dt>
-                  <dd>
-                    <Link href={href(locale, `/services/${project.service}`)}>
-                      {t.services.items[project.service].name}
-                    </Link>
-                  </dd>
-                </div>
-              </dl>
-              <ul className="chip-list">
-                {p.stack.map((item) => (
-                  <li key={item} className="chip">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="card">
-              <h2>{t.portfolio.overviewTitle}</h2>
-              <div className="prose">
-                {p.overview.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+      <section className="sh-wrap sh-body">
+        <div className="sh-split is-wide">
+          <div className="sh-panel">
+            <h2>{t.portfolio.factsTitle}</h2>
+            <dl className="facts">
+              <div>
+                <dt>{t.portfolio.typeLabel}</dt>
+                <dd>{p.tag}</dd>
               </div>
-            </div>
+              <div>
+                <dt>{t.portfolio.statusLabel}</dt>
+                <dd>{project.status === "live" ? t.common.live : t.common.inProgress}</dd>
+              </div>
+              <div>
+                <dt>{t.portfolio.serviceLabel}</dt>
+                <dd>
+                  <Link href={href(locale, `/services/${project.service}`)}>
+                    {t.services.items[project.service].name}
+                  </Link>
+                </dd>
+              </div>
+            </dl>
+            <InlineList items={p.stack} />
           </div>
+          <div className="sh-panel">
+            <h2>{t.portfolio.overviewTitle}</h2>
+            {p.overview.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
 
-          <div className="card">
-            <h2>{t.portfolio.featuresTitle}</h2>
-            <ul className="check-list">
-              {p.features.map((item) => (
-                <li key={item}>
-                  <Icon name="check" size={18} />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="sh-panel">
+          <h2>{t.portfolio.featuresTitle}</h2>
+          <CheckList items={p.features} />
         </div>
       </section>
 
       {shots.length > 0 && (
-        <section className="section" aria-labelledby="gallery-title">
-          <div className="wrap">
-            <div className="section-head">
-              <h2 id="gallery-title">{t.portfolio.galleryTitle}</h2>
-            </div>
+        <section className="sh-more" aria-labelledby="gallery-title">
+          <div className="sh-wrap">
+            <h2 id="gallery-title">{t.portfolio.galleryTitle}</h2>
             <Gallery
               photos={shots}
               labels={{
@@ -138,25 +119,20 @@ export default async function ProjectPage(props: Props) {
         </section>
       )}
 
-      <Cta t={t} title={t.portfolio.itemCta.title} text={t.portfolio.itemCta.text} waMessage={waMessage} />
-
-      <section className="section" aria-labelledby="other-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="other-title">{t.portfolio.otherTitle}</h2>
-          </div>
-          <ul className="chip-list">
+      <section className="sh-more" aria-labelledby="other-title">
+        <div className="sh-wrap">
+          <h2 id="other-title">{t.portfolio.otherTitle}</h2>
+          <div className="sh-links is-center">
             {others.map((item) => (
-              <li key={item.slug}>
-                <Link className="chip chip-outline" href={href(locale, `/portfolio/${item.slug}`)}>
-                  <Icon name={item.icon} size={16} />
-                  {t.portfolio.items[item.slug].title}
-                </Link>
-              </li>
+              <Link key={item.slug} className="sh-pill" href={href(locale, `/portfolio/${item.slug}`)}>
+                {t.portfolio.items[item.slug].title}
+              </Link>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
-    </>
+
+      <SimpleCta t={t} title={t.portfolio.itemCta.title} text={t.portfolio.itemCta.text} waMessage={waMessage} />
+    </div>
   );
 }
