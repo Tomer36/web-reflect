@@ -45,13 +45,13 @@ export function JoinForm({ labels, types, plans, template }: Props) {
   };
 
   return (
-    <form className="join-form" onSubmit={submit}>
-      <label className="field">
-        <span className="field-label">{labels.business}</span>
+    <form className="sh-form" onSubmit={submit}>
+      <label className="sh-field">
+        <span>{labels.business}</span>
         <input value={values.business} onChange={set("business")} required maxLength={80} autoComplete="organization" />
       </label>
-      <label className="field">
-        <span className="field-label">{labels.type}</span>
+      <label className="sh-field">
+        <span>{labels.type}</span>
         <select value={values.type} onChange={set("type")}>
           {types.map((option) => (
             <option key={option.value} value={option.value}>
@@ -60,16 +60,16 @@ export function JoinForm({ labels, types, plans, template }: Props) {
           ))}
         </select>
       </label>
-      <label className="field">
-        <span className="field-label">{labels.name}</span>
+      <label className="sh-field">
+        <span>{labels.name}</span>
         <input value={values.name} onChange={set("name")} required maxLength={80} autoComplete="name" />
       </label>
-      <label className="field">
-        <span className="field-label">{labels.city}</span>
+      <label className="sh-field">
+        <span>{labels.city}</span>
         <input value={values.city} onChange={set("city")} maxLength={60} autoComplete="address-level2" />
       </label>
-      <label className="field">
-        <span className="field-label">{labels.plan}</span>
+      <label className="sh-field">
+        <span>{labels.plan}</span>
         <select value={values.plan} onChange={set("plan")}>
           <option value="">{labels.noPlan}</option>
           {plans.map((option) => (
@@ -79,12 +79,12 @@ export function JoinForm({ labels, types, plans, template }: Props) {
           ))}
         </select>
       </label>
-      <div className="join-submit">
-        <button type="submit" className="btn btn-primary btn-lg">
+      <div className="sh-form-submit">
+        <button type="submit" className="sh-pill is-solid">
           <Icon name="whatsapp" />
           {labels.submit}
         </button>
-        <p className="field-note">{labels.note}</p>
+        <p className="sh-note">{labels.note}</p>
       </div>
     </form>
   );

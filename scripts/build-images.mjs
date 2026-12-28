@@ -5,6 +5,7 @@
 //   content/brand/                 logo artwork
 //   content/clients/               client logos (key = file name)
 //   content/portfolio/<slug>/      project screenshots; file-name order is display order
+//   content/shots/                 the home page's product screenshots (key = file name)
 import { mkdir, readdir, rm, writeFile, copyFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -95,10 +96,24 @@ if (existsSync(src("portfolio"))) {
   }
 }
 
+// --- Home page screenshots (desktop and phone; some per language) ----------
+const shots = {};
+if (existsSync(src("shots"))) {
+  await mkdir(out("shots"), { recursive: true });
+  for (const file of (await readdir(src("shots"))).filter((f) => RASTER.test(f)).sort()) {
+    const key = path.parse(file).name;
+    const info = await sharp(src("shots", file))
+      .resize({ width: 1400, height: 1400, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toFile(out("shots", `${key}.webp`));
+    shots[key] = { src: `/img/shots/${key}.webp`, width: info.width, height: info.height };
+  }
+}
+
 await mkdir(path.join(root, "src", "generated"), { recursive: true });
 await writeFile(
   path.join(root, "src", "generated", "images.json"),
-  JSON.stringify({ logo, clients, portfolio }, null, 2) + "\n",
+  JSON.stringify({ logo, clients, portfolio, shots }, null, 2) + "\n",
 );
-const shots = Object.values(portfolio).reduce((n, list) => n + list.length, 0);
-console.log(`images: logo, ${Object.keys(clients).length} client logos, ${shots} project screenshots`);
+const projectShots = Object.values(portfolio).reduce((n, list) => n + list.length, 0);
+console.log(`images: logo, ${Object.keys(clients).length} client logos, ${projectShots} project screenshots, ${Object.keys(shots).length} home screenshots`);

@@ -1,13 +1,7 @@
 {
   "site": {
     "name": "Web Reflect",
-    "tagline": "Custom web apps, websites and systems for businesses.",
-    "promo": [
-      "Web apps, websites and business systems",
-      "Full right-to-left support for Hebrew and Arabic",
-      "Built around how your business works",
-      "Start with a single WhatsApp message"
-    ]
+    "tagline": "Custom web apps, websites and systems for businesses."
   },
   "meta": {
     "home": {
@@ -199,6 +193,81 @@
           "a": "We follow the first weeks of real use, fix whatever comes up and stay available for changes and new features."
         }
       ]
+    },
+    "simple": {
+      "headline": "Bookings, clients and menus.",
+      "headline2": "In one system.",
+      "sub": "ReflectFlow. The system for small businesses.",
+      "talk": "Talk to us",
+      "how": "How it works",
+      "heroDesk": "Rami Baba's booking page on a computer",
+      "heroPhone": "Rami Baba's booking page on a phone",
+      "chipNew": "New request",
+      "chipNewText": "Daniel, haircut, 11:00",
+      "chipOk": "Booking confirmed",
+      "chipOkText": "The client got a message",
+      "work": "Work",
+      "clinic": "For clinics",
+      "clinicText": "The whole day on one screen.",
+      "clinicCta": "See the full dashboard",
+      "clinicNote": "Top Cosmetics. Demo data.",
+      "demo": {
+        "label": "Clinic demo dashboard",
+        "business": "Top Cosmetics",
+        "overview": "Overview",
+        "calendar": "Calendar",
+        "clients": "Clients",
+        "actions": "Tasks",
+        "home": "Home",
+        "settings": "Settings",
+        "day": "Sunday",
+        "today": "Bookings today",
+        "next": "Next at 10:00",
+        "waiting": "Waiting for approval",
+        "waitingWho": "Reem, 11:30",
+        "allDone": "All approved",
+        "income": "Expected income today",
+        "incomeNote": "From confirmed bookings",
+        "agenda": "Today",
+        "approved": "Confirmed",
+        "approve": "Approve",
+        "rows": [
+          {
+            "who": "Noa",
+            "what": "Facial"
+          },
+          {
+            "who": "Reem",
+            "what": "Laser"
+          },
+          {
+            "who": "Dana",
+            "what": "First consultation"
+          },
+          {
+            "who": "Salma",
+            "what": "Massage, 45 min"
+          }
+        ]
+      },
+      "bakery": "For bakeries and cafés",
+      "bakeryText": "The menu is always up to date.",
+      "bakeryCta": "See Shehab's menu",
+      "bakeryDesk": "Shehab Bakery's menu on a computer",
+      "bakeryPhone": "Shehab Bakery's menu on a phone",
+      "more": "More things we built",
+      "rivoText": "Who owes, and who to call today.",
+      "rivoCta": "Book a demo",
+      "rivoDesk": "A client card in Rivo, on a computer",
+      "rivoPhone": "Today's calls in Rivo, on a phone",
+      "cali": "Cali Armor",
+      "caliText": "An online shop in three languages.",
+      "caliCta": "Visit the shop",
+      "caliDesk": "Cali Armor's shop on a computer",
+      "caliPhone": "Cali Armor's shop on a phone",
+      "cta": "Tell us",
+      "cta2": "about your business.",
+      "ctaWa": "Message on WhatsApp"
     }
   },
   "services": {

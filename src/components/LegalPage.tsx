@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { JsonLd, PageHead } from "@/components/PageHead";
+import { JsonLd } from "@/components/PageHead";
+import { SimpleHead } from "@/components/Simple";
 import { fill, getDict, toLocale } from "@/lib/i18n";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -33,24 +34,22 @@ export function legalPage(kind: Kind) {
     const text = (value: string) => fill(value, { email: siteConfig.email, phone: siteConfig.phoneDisplay });
 
     return (
-      <>
+      <div className="sh">
         <JsonLd data={breadcrumbSchema(locale, [{ name: t.nav.home, path: "/" }, ...crumbs])} />
-        <PageHead locale={locale} t={t} title={doc.title} lead={text(doc.intro)} crumbs={crumbs} />
-        <section className="section">
-          <div className="wrap">
-            <article className="card legal">
-              {doc.sections.map((section) => (
-                <section key={section.heading}>
-                  <h2>{section.heading}</h2>
-                  {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{text(paragraph)}</p>
-                  ))}
-                </section>
-              ))}
-            </article>
-          </div>
+        <SimpleHead locale={locale} t={t} title={doc.title} lead={text(doc.intro)} crumbs={crumbs} />
+        <section className="sh-wrap sh-body">
+          <article className="sh-panel legal">
+            {doc.sections.map((section) => (
+              <section key={section.heading}>
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{text(paragraph)}</p>
+                ))}
+              </section>
+            ))}
+          </article>
         </section>
-      </>
+      </div>
     );
   };
 }
