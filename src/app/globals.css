@@ -1345,7 +1345,7 @@ html.a11y-stop-animations *::after {
 }
 
 /* ==========================================================================
-   Marketing components (hostinger.com style): promo ticker, dark hero,
+   Marketing components (hostinger.com style): dark hero,
    stat card, logo strip, accent cards, tinted bands, FAQ, dark CTA, footer.
    ========================================================================== */
 
@@ -1373,51 +1373,6 @@ html.a11y-stop-animations *::after {
 
   [dir="ltr"] a:hover .more .icon {
     translate: 4px 0;
-  }
-
-  /* ---------- Promo ticker (above the header) ---------- */
-
-  .promo-bar {
-    overflow: hidden;
-    background: var(--night);
-    color: var(--on-night);
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
-
-  .promo-track {
-    display: flex;
-    width: max-content;
-    animation: promo-scroll 40s linear infinite;
-  }
-
-  [dir="rtl"] .promo-track {
-    animation-name: promo-scroll-rtl;
-  }
-
-  .promo-bar:hover .promo-track {
-    animation-play-state: paused;
-  }
-
-  .promo-track ul {
-    display: flex;
-    flex: none;
-  }
-
-  .promo-track li {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 28px;
-    white-space: nowrap;
-  }
-
-  .promo-track li::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 2px;
-    background: #407bff;
   }
 
   /* ---------- Header (overrides) ---------- */
@@ -1669,26 +1624,6 @@ html.a11y-stop-animations *::after {
   }
 }
 
-/* ---------- Marketing motion ---------- */
-
-@keyframes promo-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes promo-scroll-rtl {
-  to {
-    transform: translateX(50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .promo-track {
-    animation: none !important;
-  }
-}
-
 /* ==========================================================================
    Home page ("simple"): one hero tile with the booking screen, light cards
    with real product screens, and a blue closing band. Desktop screens show
@@ -1796,6 +1731,12 @@ html.a11y-stop-animations *::after {
 
   :root[lang="ar"] .sh-hero h1 {
     line-height: 1.25;
+    letter-spacing: 0;
+  }
+
+  /* Tight tracking is for Latin display type only: Hebrew letters keep
+     their own spacing at every size. */
+  :root[lang="he"] :is(.sh-hero h1, .sh-cta h2, .sh-card-head h2, .sh-more > .sh-wrap > h2, .sh-head h1) {
     letter-spacing: 0;
   }
 

@@ -1,13 +1,7 @@
 {
   "site": {
     "name": "Web Reflect",
-    "tagline": "Custom web apps, websites and systems for businesses.",
-    "promo": [
-      "Web apps, websites and business systems",
-      "Full right-to-left support for Hebrew and Arabic",
-      "Built around how your business works",
-      "Start with a single WhatsApp message"
-    ]
+    "tagline": "Custom web apps, websites and systems for businesses."
   },
   "meta": {
     "home": {
@@ -220,7 +214,6 @@
         "actions": "Tasks",
         "home": "Home",
         "settings": "Settings",
-        "greeting": "Good morning",
         "day": "Sunday",
         "today": "Bookings today",
         "next": "Next at 10:00",
