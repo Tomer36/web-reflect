@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Hours } from "@/components/Hours";
-import { Icon, type IconName } from "@/components/Icon";
-import { JsonLd, PageHead } from "@/components/PageHead";
+import type { IconName } from "@/components/Icon";
+import { JsonLd } from "@/components/PageHead";
+import { CheckList, SimpleHead } from "@/components/Simple";
 import { getDict, toLocale } from "@/lib/i18n";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { siteConfig, whatsappLink } from "@/lib/site-config";
@@ -50,96 +51,57 @@ export default async function ContactPage({ params }: Props) {
   ];
 
   return (
-    <>
+    <div className="sh">
       <JsonLd data={breadcrumbSchema(locale, [{ name: t.nav.home, path: "/" }, ...crumbs])} />
-      <PageHead locale={locale} t={t} title={contact.title} lead={contact.lead} crumbs={crumbs} />
+      <SimpleHead locale={locale} t={t} title={contact.title} lead={contact.lead} crumbs={crumbs} />
 
-      <section className="section">
-        <div className="wrap stack">
-          <div className="split">
-            <div className="card">
-              <h2>{contact.detailsTitle}</h2>
-              <ul className="contact-tiles">
-                {tiles.map((tile) => (
-                  <li key={tile.icon}>
-                    <a
-                      className="contact-tile"
-                      href={tile.href}
-                      {...(tile.external ? { target: "_blank", rel: "noopener" } : {})}
-                    >
-                      <span className="icon-badge">
-                        <Icon name={tile.icon} />
-                      </span>
-                      <span className="tile-label">{tile.label}</span>
-                      <span className="tile-sub">{tile.ltr ? <bdi dir="ltr">{tile.sub}</bdi> : tile.sub}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              {address && (
-                <p className="contact-address">
-                  <Icon name="pin" size={18} />
-                  <a href={address.mapsUrl} target="_blank" rel="noopener">
-                    <span className="sr-only">{contact.addressLabel}: </span>
-                    {address[locale]}
-                  </a>
-                </p>
-              )}
-            </div>
+      <section className="sh-wrap sh-body">
+        <h2 className="sr-only">{contact.detailsTitle}</h2>
+        <ul className="sh-cards">
+          {tiles.map((tile) => (
+            <li key={tile.icon} className="sh-card is-text is-link">
+              <a href={tile.href} {...(tile.external ? { target: "_blank", rel: "noopener" } : {})}>
+                <span className="sh-contact-label">{tile.label}</span>
+                <span className="sh-contact-value">{tile.ltr ? <bdi dir="ltr">{tile.sub}</bdi> : tile.sub}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
 
-            {hours.length > 0 ? (
-              <div className="card">
-                <h2>{contact.hoursTitle}</h2>
-                <Hours locale={locale} t={t} />
-              </div>
-            ) : (
-              <Brief title={contact.brief.title} items={contact.brief.items} />
-            )}
-          </div>
-
-          {hours.length > 0 && <Brief title={contact.brief.title} items={contact.brief.items} />}
-
-          {social.length > 0 && (
-            <div>
-              <h2 className="social-title">{contact.socialTitle}</h2>
-              <ul className="social-cards">
-                {social.map((item) => (
-                  <li key={item.key}>
-                    <a className="card social-card" href={item.url} target="_blank" rel="noopener">
-                      <span className="icon-badge">
-                        <Icon name={item.key} />
-                      </span>
-                      <span className="link-text">
-                        <span className="value">{item.name}</span>
-                        <span className="label">
-                          <bdi dir="ltr">{item.handle}</bdi>
-                        </span>
-                      </span>
-                      <Icon name="chevron" className="chev icon-dir" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+        <div className="sh-split">
+          <Brief title={contact.brief.title} items={contact.brief.items} />
+          {hours.length > 0 && (
+            <div className="sh-panel">
+              <h2>{contact.hoursTitle}</h2>
+              <Hours locale={locale} t={t} />
             </div>
           )}
         </div>
+
+        {social.length > 0 && (
+          <div className="sh-panel">
+            <h2>{contact.socialTitle}</h2>
+            <ul className="sh-inline">
+              {social.map((item) => (
+                <li key={item.key}>
+                  <a href={item.url} target="_blank" rel="noopener">
+                    {item.name} <bdi dir="ltr">{item.handle}</bdi>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
-    </>
+    </div>
   );
 }
 
 function Brief({ title, items }: { title: string; items: string[] }) {
   return (
-    <div className="card">
+    <div className="sh-panel">
       <h2>{title}</h2>
-      <ul className="check-list">
-        {items.map((item) => (
-          <li key={item}>
-            <Icon name="check" size={18} />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
+      <CheckList items={items} />
     </div>
   );
 }

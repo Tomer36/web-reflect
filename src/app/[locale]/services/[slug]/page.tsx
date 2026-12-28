@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { Icon } from "@/components/Icon";
-import { Cta, JsonLd, PageHead } from "@/components/PageHead";
+import { JsonLd } from "@/components/PageHead";
+import { CheckList, SimpleCta, SimpleHead } from "@/components/Simple";
 import { fill, getDict, href, locales, toLocale } from "@/lib/i18n";
 import { breadcrumbSchema, pageMetadata, serviceSchema } from "@/lib/seo";
 import { projects, services } from "@/lib/site-config";
@@ -44,106 +44,67 @@ export default async function ServicePage(props: Props) {
   const others = services.filter((item) => item.slug !== service.slug);
 
   return (
-    <>
+    <div className="sh">
       <JsonLd
         data={[
           serviceSchema(locale, { name: s.name, description: s.description, path }),
           breadcrumbSchema(locale, [{ name: t.nav.home, path: "/" }, ...crumbs]),
         ]}
       />
-      <PageHead
-        locale={locale}
-        t={t}
-        title={s.name}
-        lead={s.lead}
-        crumbs={crumbs}
-        icon={service.icon}
-        waMessage={waMessage}
-      />
+      <SimpleHead locale={locale} t={t} title={s.name} lead={s.lead} crumbs={crumbs} waMessage={waMessage} />
 
-      <section className="section">
-        <div className="wrap stack">
-          <div className="card">
-            <h2>{t.services.introTitle}</h2>
-            <div className="prose">
-              {s.intro.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+      <section className="sh-wrap sh-body">
+        <div className="sh-panel">
+          <h2>{t.services.introTitle}</h2>
+          {s.intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+
+        <div className="sh-split">
+          <div className="sh-panel">
+            <h2>{t.services.includesTitle}</h2>
+            <CheckList items={s.includes} />
+          </div>
+          <div className="sh-panel">
+            <h2>{t.services.fitTitle}</h2>
+            <CheckList items={s.fit} />
+          </div>
+        </div>
+
+        {related.length > 0 && (
+          <div className="sh-panel">
+            <h2>{t.services.relatedTitle}</h2>
+            <div className="sh-links">
+              {related.map((project) => (
+                <Link key={project.slug} className="sh-pill" href={href(locale, `/portfolio/${project.slug}`)}>
+                  {t.portfolio.items[project.slug].title}
+                </Link>
               ))}
             </div>
           </div>
+        )}
+      </section>
 
-          <div className="split">
-            <div className="card">
-              <h2>{t.services.includesTitle}</h2>
-              <ul className="check-list">
-                {s.includes.map((item) => (
-                  <li key={item}>
-                    <Icon name="check" size={18} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="card">
-              <h2>{t.services.fitTitle}</h2>
-              <ul className="check-list">
-                {s.fit.map((item) => (
-                  <li key={item}>
-                    <Icon name="check" size={18} />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+      <section className="sh-more" aria-labelledby="other-title">
+        <div className="sh-wrap">
+          <h2 id="other-title">{t.services.otherTitle}</h2>
+          <div className="sh-links is-center">
+            {others.map((item) => (
+              <Link key={item.slug} className="sh-pill" href={href(locale, `/services/${item.slug}`)}>
+                {t.services.items[item.slug].name}
+              </Link>
+            ))}
           </div>
-
-          {related.length > 0 && (
-            <div className="card">
-              <h2>{t.services.relatedTitle}</h2>
-              <ul className="link-rows">
-                {related.map((project) => (
-                  <li key={project.slug}>
-                    <Link className="link-row" href={href(locale, `/portfolio/${project.slug}`)}>
-                      <span className="icon-badge">
-                        <Icon name={project.icon} />
-                      </span>
-                      <span className="link-text">
-                        <span className="value">{t.portfolio.items[project.slug].title}</span>
-                      </span>
-                      <Icon name="chevron" className="chev icon-dir" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
       </section>
 
-      <Cta
+      <SimpleCta
         t={t}
         title={fill(t.services.itemCta.title, { name: s.name })}
         text={t.services.itemCta.text}
         waMessage={waMessage}
       />
-
-      <section className="section" aria-labelledby="other-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="other-title">{t.services.otherTitle}</h2>
-          </div>
-          <ul className="chip-list">
-            {others.map((item) => (
-              <li key={item.slug}>
-                <Link className="chip chip-outline" href={href(locale, `/services/${item.slug}`)}>
-                  <Icon name={item.icon} size={16} />
-                  {t.services.items[item.slug].name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

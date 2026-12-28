@@ -11,7 +11,6 @@ type Labels = {
   actions: string;
   home: string;
   settings: string;
-  greeting: string;
   day: string;
   today: string;
   next: string;
@@ -125,8 +124,7 @@ export function ClinicDemo({ t, mark }: { t: Labels; mark: string }) {
           </div>
           <div className="cd-main">
             <div className="cd-hello">
-              <b>{t.greeting}</b>
-              <span>{t.day}</span>
+              <b>{t.day}</b>
             </div>
             <div className="cd-kpi">
               <div>

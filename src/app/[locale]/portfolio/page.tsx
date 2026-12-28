@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { setRequestLocale } from "next-intl/server";
-import { Icon } from "@/components/Icon";
-import { Cta, JsonLd, PageHead, StatusChip } from "@/components/PageHead";
+import { JsonLd, StatusChip } from "@/components/PageHead";
+import { InlineList, SimpleCta, SimpleHead } from "@/components/Simple";
 import { getDict, href, toLocale } from "@/lib/i18n";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { projects } from "@/lib/site-config";
@@ -22,9 +22,9 @@ export default async function PortfolioPage({ params }: Props) {
   const crumbs = [{ name: t.nav.portfolio, path: "/portfolio" }];
 
   return (
-    <>
+    <div className="sh">
       <JsonLd data={breadcrumbSchema(locale, [{ name: t.nav.home, path: "/" }, ...crumbs])} />
-      <PageHead
+      <SimpleHead
         locale={locale}
         t={t}
         title={t.portfolio.title}
@@ -33,42 +33,32 @@ export default async function PortfolioPage({ params }: Props) {
         waMessage={t.wa.general}
       />
 
-      <section className="section">
-        <div className="wrap">
-          <ul className="project-grid">
-            {projects.map((project, i) => {
-              const p = t.portfolio.items[project.slug];
-              return (
-                <li key={project.slug}>
-                  <Link className="card project-card" href={href(locale, `/portfolio/${project.slug}`)}>
-                    <div className="project-card-top">
-                      <span className={`icon-tile accent-${i % 5}`}>
-                        <Icon name={project.icon} />
-                      </span>
-                      <StatusChip status={project.status} t={t} />
-                    </div>
-                    <h2>{p.title}</h2>
-                    <p>{p.description}</p>
-                    <ul className="chip-list">
-                      {p.stack.map((item) => (
-                        <li key={item} className="chip">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <span className="more">
-                      {t.common.details}
-                      <Icon name="arrow" size={14} className="icon-dir" />
-                    </span>
+      <section className="sh-list" aria-label={t.nav.portfolio}>
+        <ul className="sh-wrap sh-cards">
+          {projects.map((project) => {
+            const p = t.portfolio.items[project.slug];
+            return (
+              <li key={project.slug} className="sh-card is-text">
+                <div className="sh-card-head">
+                  <StatusChip status={project.status} t={t} />
+                  <h2>{p.title}</h2>
+                  <p>{p.description}</p>
+                  <InlineList items={p.stack} />
+                  <Link
+                    className="sh-pill"
+                    href={href(locale, `/portfolio/${project.slug}`)}
+                    aria-label={`${t.common.details}: ${p.title}`}
+                  >
+                    {t.common.details}
                   </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
-      <Cta t={t} title={t.portfolio.cta.title} text={t.portfolio.cta.text} waMessage={t.wa.general} />
-    </>
+      <SimpleCta t={t} title={t.portfolio.cta.title} text={t.portfolio.cta.text} waMessage={t.wa.general} />
+    </div>
   );
 }
