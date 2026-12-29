@@ -12,6 +12,7 @@ const paths = [
   ...services.map((service) => `/services/${service.slug}`),
   "/portfolio",
   ...projects.map((project) => `/portfolio/${project.slug}`),
+  "/join",
   "/about",
   "/contact",
   "/accessibility",

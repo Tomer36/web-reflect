@@ -11,6 +11,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Messages }) {
     { path: "/", label: t.nav.home },
     { path: "/services", label: t.nav.services },
     { path: "/portfolio", label: t.nav.portfolio },
+    { path: "/join", label: t.nav.join },
     { path: "/about", label: t.nav.about },
     { path: "/contact", label: t.nav.contact },
   ];
